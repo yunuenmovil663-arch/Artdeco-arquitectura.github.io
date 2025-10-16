@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Art Deco - Ejemplo</title>
+
+  <!-- ====== CSS (está arriba como pediste) ====== -->
+  <style>
+    /* Fuentes (usadas vía Google Fonts). Si no tienes internet, reemplaza por fonts del sistema */
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;600&display=swap');
+
+    :root{
+      --bg-dark: #0f4039;      /* verde oscuro */
+      --accent-gold: #d9a24a;  /* dorado */
+      --muted-green: #174b45;  /* verde complemento */
+      --cream: #f2efe9;
+      --coral: #c14a46;
+      --max-width: 1000px;
+    }
+
+    /* Reset simple */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: var(--bg-dark);
+      color: var(--cream);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    /* Contenedor general centrado */
+    .container{
+      max-width: var(--max-width);
+      margin: 30px auto;
+      padding: 0 18px 60px;
+    }
+
+    /* Cabecera con patrón y título grande */
+    .hero{
+      background-image: url(patron.PNG); /* <- Pon aquí tu imagen: images/header-pattern.jpg */
+      background-size: cover;
+      background-position: center;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    .hero .title-wrap{
+      padding: 38px 36px;
+      background: linear-gradient(0deg, rgba(15,64,57,0.85), rgba(15,64,57,0.45));
+      display:flex;
+      align-items:center;
+      justify-content:flex-start;
+    }
+    h1.title{
+      font-family: "Playfair Display", serif;
+      font-size: 84px;
+      letter-spacing: 6px;
+      color: var(--accent-gold);
+      margin: 0;
+      line-height: 0.9;
+      text-transform: uppercase;
+    }
+
+    /* Sección de contenido con grid */
+    .content{
+      display: grid;
+      grid-template-columns: 1fr 360px; /* texto a la izquierda, imagen a la derecha */
+      gap: 28px;
+      background: transparent;
+      padding: 44px 8px;
+      align-items: start;
+    }
+
+    /* Texto principal (cita grande + párrafo) */
+    .quote{
+      font-family: "Playfair Display", serif;
+      font-size: 36px;
+      color: var(--cream);
+      margin-bottom: 18px;
+      max-width: 100%;
+    }
+    .quote .em{
+      display:block;
+      color: #e6efe9;
+      font-style: normal;
+      opacity: 0.95;
+    }
+
+    .description{
+      color: #dfe8e3;
+      font-size: 15px;
+      margin-bottom: 26px;
+      max-width: 720px;
+    }
+
+    /* Imagen de la derecha en caja */
+    .side-card{
+      background: linear-gradient(180deg, rgba(15,64,57,0.0), rgba(0,0,0,0.12));
+      padding: 12px;
+      border-radius: 6px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+    .side-card img{
+      width:100%;
+      height:auto;
+      display:block;
+      border-radius:6px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+
+    /* Galería inferior con imagen grande a la izquierda */
+    .gallery{
+      margin-top: 28px;
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    .photo-large{
+      border-radius:8px;
+      overflow:hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+    .photo-large img{
+      width:100%;
+      height:auto;
+      display:block;
+    }
+
+    /* Pie con pequeños detalles */
+    .footer-note{
+      margin-top: 18px;
+      color: #b9c7bf;
+      font-size: 13px;
+    }
+
+    /* Responsivo */
+    @media (max-width: 900px){
+      h1.title{ font-size: 56px; }
+      .content{ grid-template-columns: 1fr; }
+      .side-card{ order: -1; } /* la imagen aparece arriba en móvil */
+      .quote{ font-size: 28px; }
+    }
+    @media (max-width: 480px){
+      h1.title{ font-size: 40px; letter-spacing:2px }
+      .quote{ font-size: 22px; }
+    }
+
+    /* Extras: estilo de botones/etiquetas (opcional para practicar) */
+    .tag{
+      display:inline-block;
+      padding:6px 12px;
+      border-radius:20px;
+      background: rgba(217,162,74,0.12);
+      color: var(--accent-gold);
+      font-weight:600;
+      font-size:13px;
+      margin-bottom:12px;
+    }
+
+    /* Comentarios para principiantes:
+       - Cambia las imágenes en la carpeta "images".
+       - Ajusta colores en :root si quieres probar otros tonos.
+       - Puedes cambiar tamaños de fuente en h1.title y .quote. */
+  </style>
+  <!-- ====== FIN CSS ====== -->
+</head>
+<body>
+  <!-- ====== HTML (está abajo como pediste) ====== -->
+  <div class="container">
+
+    <!-- Banner / Hero -->
+    <header class="hero" role="banner" aria-label="Cabecera estilo Art Deco">
+      <div class="title-wrap">
+        <h1 class="title">Art Deco</h1>
+      </div>
+    </header>
+
+    <!-- Contenido principal: texto a la izquierda, imagen a la derecha -->
+    <main class="content" role="main">
+
+      <!-- Columna izquierda: cita + párrafo -->
+      <section>
+        <span class="tag">Estilo 1920 – 1930</span>
+        <blockquote class="quote">
+          <span class="em">"Vivir al límite</span>
+          <span class="em">se convierte en — arte":</span>
+        </blockquote>
+
+        <p class="description">
+          El Art Déco es un estilo artístico que predominó entre 1920 y 1939, caracterizado por el uso de formas geométricas audaces,
+          líneas rectas y materiales de manufactura moderna. Este movimiento influyó en la arquitectura, el diseño gráfico y las artes decorativas.
+          Fue popularizado por eventos como la Exposición Internacional de Artes Decorativas de 1925 en París.
+        </p>
+
+        <p class="footer-note">
+          <!-- Nota: puedes editar este texto para tu tarea -->
+          Diseño, tipografía y paleta inspirados en la estética Art Déco. Practica cambiando las imágenes en la carpeta <strong>images</strong>.
+        </p>
+      </section>
+
+      <!-- Columna derecha: imagen decorativa -->
+      <aside class="side-card" aria-label="Imagen decorativa">
+        <!-- REEMPLAZA con tu imagen: coloca en images/photo-right.jpg -->
+        <img src="art deco 2.jpeg" alt="Butaca art deco - imagen de referencia">
+      </aside>
+    </main>
+
+    <!-- Galería / imagen grande inferior -->
+    <section class="gallery" aria-label="Galería de imágenes">
+      <div class="photo-large">
+        <!-- REEMPLAZA con tu imagen: coloca en images/photo-left.jpg -->
+        <img src="art deco 4.JPG" alt="Salón art deco - imagen referencia">
+      </div>
+    </section>
+
+  </div>
+  <!-- ====== FIN HTML ====== -->
+</body>
+</html>
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Art Deco - Características</title>
+
+  <!-- ========== CSS ========== -->
+  <style>
+    @import url(https://fonts.google.com/specimen/Limelight?query=deco);
+
+    :root {
+      --verde-oscuro: #0f4039;
+      --dorado: #d9a24a;
+      --crema: #f2efe9;
+      --max-width: 950px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Montserrat", sans-serif;
+      background-color: var(--verde-oscuro);
+      color: var(--crema);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 40px 18px;
+    }
+
+    h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 36px;
+      margin-bottom: 16px;
+      color: var(--crema);
+    }
+
+    ul {
+      list-style-type: disc;
+      padding-left: 25px;
+      margin-bottom: 40px;
+    }
+
+    ul li {
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+
+    /* Separador con patrón */
+    .pattern {
+      background-image: url(patron.PNG ); /* ← coloca aquí tu imagen */
+      background-size: cover;
+      background-position: center;
+      height: 120px;
+      border-top: 3px solid var(--dorado);
+      border-bottom: 3px solid var(--dorado);
+      margin: 40px 0;
+    }
+
+    /* Imagen inferior */
+    .image-section {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .image-section img {
+      width: 380px;
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+
+    /* Responsivo */
+    @media (max-width: 800px) {
+      h2 { font-size: 28px; text-align: center; }
+      ul li { font-size: 15px; }
+      .pattern { height: 80px; }
+      .image-section { justify-content: center; }
+      .image-section img { width: 90%; }
+    }
+  </style>
+  <!-- ========== FIN CSS ========== -->
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- Sección 1: Características -->
+    <section>
+      <h2>Características principales:</h2>
+      <ul>
+        <li>Líneas geométricas y formas simétricas.</li>
+        <li>Uso de figuras estilizadas como zigzags, rayos de sol, triángulos y espirales.</li>
+        <li>Colores metálicos y brillantes (oro, plata, negro, blanco, dorado, rojo).</li>
+        <li>Materiales lujosos: mármol, vidrio, cromo, lacas y madera pulida.</li>
+        <li>Inspiración en la modernidad: rascacielos, máquinas, autos, aviones.</li>
+        <li>Influencia de culturas antiguas (Egipto, Grecia, África y Asia).</li>
+      </ul>
+    </section>
+
+    <!-- Separador decorativo -->
+    <div class="pattern"></div>
+
+    <!-- Sección 2: Ámbitos -->
+    <section>
+      <h2>Ámbitos donde se aplicó:</h2>
+      <ul>
+        <li>Arquitectura: edificios como el Chrysler Building en Nueva York.</li>
+        <li>Diseño gráfico y tipografía: letras con formas geométricas y elegantes.</li>
+        <li>Moda y joyería: líneas limpias, colores metálicos, elegancia moderna.</li>
+        <li>Muebles y objetos decorativos: equilibrio entre funcionalidad y belleza.</li>
+      </ul>
+    </section>
+
+    <!-- Imagen inferior -->
+    <div class="image-section">
+      <!-- REEMPLAZA por tu imagen: guarda como images/photo-bottom.jpg -->
+      <img src="art deco 3.JPG" alt="Decoración Art Déco interior">
+    </div>
+  </div>
+</body>
+</html>
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Patrones Art Deco</title>
+
+  <!-- ===== CSS ===== -->
+  <style>
+    @import url(https://fonts.google.com/specimen/Limelight?query=deco);
+
+    :root {
+      --verde-oscuro: #0f4039;
+      --dorado: #d9a24a;
+      --crema: #f2efe9;
+      --max-width: 1000px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Montserrat", sans-serif;
+      background-color: var(--verde-oscuro);
+      color: var(--crema);
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container {
+      max-width: var(--max-width);
+      width: 100%;
+      padding: 30px 18px 60px;
+      text-align: center;
+    }
+
+    /* Botón superior */
+    .btn {
+      background: rgba(200, 220, 210, 0.2);
+      color: var(--crema);
+      font-weight: 500;
+      padding: 14px 40px;
+      border-radius: 40px;
+      font-size: 20px;
+      border: none;
+      cursor: pointer;
+      margin-bottom: 35px;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: rgba(200, 220, 210, 0.35);
+      transform: scale(1.05);
+    }
+
+    /* Imagen decorativa superior */
+    .pattern-header {
+      width: 100%;
+      height: 150px;
+      background-image: url(patron.PNG); /* ← coloca aquí tu patrón dorado grande */
+      background-size: cover;
+      background-position: center;
+      margin-bottom: 25px;
+    }
+
+    /* Título */
+    h1 {
+      font-family: "Playfair Display", serif;
+      font-size: 68px;
+      color: var(--dorado);
+      margin-bottom: 35px;
+      line-height: 0.9;
+      text-transform: uppercase;
+    }
+
+    /* Cuadrícula de imágenes */
+    .patterns {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .patterns img {
+      width: 280px;
+      height: auto;
+      border-radius: 6px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.45);
+      transition: 0.3s;
+    }
+
+    .patterns img:hover {
+      transform: scale(1.04);
+    }
+
+    /* Texto final */
+    p {
+      font-size: 16px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* Responsivo */
+    @media (max-width: 800px) {
+      h1 { font-size: 48px; }
+      .patterns img { width: 90%; }
+      .btn { font-size: 18px; padding: 12px 28px; }
+    }
+  </style>
+  <!-- ===== FIN CSS ===== -->
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- Botón -->
+    <a href="pestaña.html">
+    <button class="btn">Leer más...</button>
+    </a>
+
+ 
+
+    <!-- Patrón superior -->
+    <div class="pattern-header"></div>
+
+    <!-- Título -->
+    <h1>Patrones<br>Art Deco</h1>
+
+    <!-- Galería de patrones -->
+    <div class="patterns">
+      <!-- Reemplaza estas imágenes por las tuyas -->
+      <img src="patron 2.JPG" alt="Patrón art déco 1">
+      <img src="patron 3.JPG" alt="Patrón art déco 2">
+      <img src="patron 4.JPG" alt="Patrón art déco 3">
+    </div>
+
+    <!-- Texto descriptivo -->
+    <p>
+      Los patrones del Art Déco son uno de los elementos más representativos de este estilo artístico y de diseño que surgió en los años 1920–1930.
+      Se caracterizan por su geometría, elegancia, lujo y simetría. Aquí te dejo una explicación clara y ejemplos para que los identifiques fácilmente.
+    </p>
+  </div>
+</body>
+</html>
+
